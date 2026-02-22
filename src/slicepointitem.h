@@ -38,6 +38,7 @@ typedef QSharedPointer<SlicePointItem> SharedSlicePointItem;
 class SlicePointItem : public QObject, public QGraphicsPolygonItem
 {
     Q_OBJECT
+    friend QDebug operator<<(QDebug dbg, const SharedSlicePointItem obj);
 
 public:
     enum { Type = UserTypes::SLICE_POINT };

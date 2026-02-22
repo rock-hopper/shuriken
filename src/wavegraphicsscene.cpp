@@ -45,7 +45,7 @@ WaveGraphicsScene::WaveGraphicsScene( const qreal x, const qreal y, const qreal 
 
     m_timer = new QTimeLine();
     m_timer->setFrameRange( 0, 100 );
-    m_timer->setCurveShape( QTimeLine::LinearCurve );
+    m_timer->setEasingCurve( QEasingCurve::Linear );
     m_timer->setUpdateInterval( 17 ); // 17ms - roughly 60 fps
 
     m_animation = new QGraphicsItemAnimation;
@@ -269,7 +269,7 @@ QList<WaveformItem*> WaveGraphicsScene::getSelectedWaveforms() const
             selectedItems << qgraphicsitem_cast<WaveformItem*>( item );
         }
     }
-    qSort( selectedItems.begin(), selectedItems.end(), WaveformItem::isLessThanOrderPos );
+    std::sort( selectedItems.begin(), selectedItems.end(), WaveformItem::isLessThanOrderPos );
 
     return selectedItems;
 }
@@ -507,7 +507,7 @@ QList<int> WaveGraphicsScene::getSlicePointFrameNums() const
         slicePointFrameNums.append( slicePointItem->getFrameNum() );
     }
 
-    qSort( slicePointFrameNums );
+    std::sort( slicePointFrameNums.begin(), slicePointFrameNums.end() );
 
     return slicePointFrameNums;
 }
@@ -1048,7 +1048,7 @@ void WaveGraphicsScene::slideWaveformItemIntoPlace( const int orderPos )
 
 void WaveGraphicsScene::updateSlicePointOrdering( SlicePointItem* const movedItem, const int oldFrameNum )
 {
-    qSort( m_slicePointItemList.begin(), m_slicePointItemList.end(), SlicePointItem::isLessThanFrameNum );
+    std::sort( m_slicePointItemList.begin(), m_slicePointItemList.end(), SlicePointItem::isLessThanFrameNum );
 
     SharedSlicePointItem sharedSlicePoint;
 

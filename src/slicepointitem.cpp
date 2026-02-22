@@ -397,3 +397,8 @@ void SlicePointItem::setRulerMarkColour( QGraphicsItem* const item, const QColor
         textItem->setBrush( colour );
     }
 }
+
+QDebug operator<<(QDebug dbg, const SharedSlicePointItem obj) {
+    dbg << "SlicePointItem (frameNum:" << obj->getFrameNum() << ")";
+    return dbg;
+}

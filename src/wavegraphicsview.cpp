@@ -21,7 +21,7 @@
 */
 
 #include "wavegraphicsview.h"
-#include <QGLWidget>
+#include <QOpenGLWidget>
 #include <QDebug>
 
 
@@ -33,11 +33,11 @@ WaveGraphicsView::WaveGraphicsView( QWidget* parent ) :
     m_isViewZoomedIn( false )
 {
     // Set up view and scene
-    setViewport( new QGLWidget( QGLFormat(QGL::SampleBuffers) ) );
+    setViewport( new QOpenGLWidget() );
     setViewportUpdateMode( QGraphicsView::FullViewportUpdate );
 
 #if QT_VERSION >= 0x040700  // Qt 4.7 or greater
-    setRenderHint( QPainter::HighQualityAntialiasing, true );
+    setRenderHint( QPainter::Antialiasing, true );
 #else
     setRenderHint( QPainter::HighQualityAntialiasing, false );
 #endif

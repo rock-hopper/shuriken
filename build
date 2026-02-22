@@ -163,9 +163,9 @@ function checkDependencies()
                              aubio >= 0.4.1
                              jack >= 0.118
                              liblo >= 0.26
-                             Qt5OpenGL
-                             Qt5Core
-                             Qt5Gui
+                             Qt6OpenGL
+                             Qt6Core
+                             Qt6Gui
                              rubberband
                              samplerate
                              sndfile >= 1.0.20
@@ -179,8 +179,8 @@ function checkDependencies()
         errorCode=1
     fi
 
-    if ! $isQt4Wanted && [ ! -e "/usr/bin/qmake-qt5" ] && [ ! -e "/usr/bin/qmake" ]; then
-        echo "couldn't find qmake or qmake-qt5"
+    if ! $isQt4Wanted && [ ! -e "/usr/bin/qmake-qt6" ] && [ ! -e "/usr/bin/qmake6" ] && [ ! -e "/usr/bin/qmake" ]; then
+        echo "couldn't find qmake or qmake-qt6 or qmake6"
         errorCode=1
     fi
     
@@ -233,9 +233,12 @@ function makeShuriken()
         echo "qmake-qt4 ./Shuriken.pro -r -spec linux-g++$arch $configOptions"
         qmake-qt4 ./Shuriken.pro -r -spec linux-g++$arch $configOptions
     else
-        if [ -e "/usr/bin/qmake-qt5" ]; then
-            echo "qmake-qt5 ./Shuriken.pro -r -spec linux-g++$arch $configOptions"
-            qmake-qt5 ./Shuriken.pro -r -spec linux-g++$arch $configOptions
+        if [ -e "/usr/bin/qmake-qt6" ]; then
+            echo "qmake-qt6 ./Shuriken.pro -r -spec linux-g++$arch $configOptions"
+            qmake-qt6 ./Shuriken.pro -r -spec linux-g++$arch $configOptions
+        elif [ -e "/usr/bin/qmake6" ]; then
+            echo "qmake6 ./Shuriken.pro -r -spec linux-g++$arch $configOptions"
+            qmake6 ./Shuriken.pro -r -spec linux-g++$arch $configOptions
         else
             echo "qmake ./Shuriken.pro -r -spec linux-g++$arch $configOptions"
             qmake ./Shuriken.pro -r -spec linux-g++$arch $configOptions

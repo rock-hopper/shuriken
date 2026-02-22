@@ -24,7 +24,6 @@
 #include "ui_mainwindow.h"
 #include <QMessageBox>
 #include <QFileDialog>
-#include <QDesktopWidget>
 #include "commands.h"
 #include "globals.h"
 #include "zipper.h"

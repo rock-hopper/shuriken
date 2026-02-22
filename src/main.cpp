@@ -60,7 +60,7 @@ void messageHandler( QtMsgType messageType, const char* message )
     if ( outFile.open( QIODevice::WriteOnly | QIODevice::Append ) )
     {
         QTextStream textStream( &outFile );
-        textStream << text << endl;
+        textStream << text << Qt::endl;
     }
 
     if ( messageType == QtFatalMsg )

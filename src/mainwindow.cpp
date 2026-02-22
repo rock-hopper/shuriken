@@ -24,7 +24,6 @@
 #include "ui_mainwindow.h"
 #include <QMessageBox>
 #include <QFileDialog>
-#include <QDesktopWidget>
 #include <QScrollBar>
 #include "commands.h"
 #include "globals.h"
@@ -248,12 +247,12 @@ void MainWindow::keyPressEvent( QKeyEvent* event )
 
 void MainWindow::wheelEvent( QWheelEvent* const event )
 {
-    const int numDegrees = event->delta() / 8; // delta() returns how much mouse wheel was rotated in eighths of a degree
+    const int numDegrees = event->angleDelta().y() / 8; // delta() returns how much mouse wheel was rotated in eighths of a degree
     const int numSteps = numDegrees / 15;      // Most mouse wheels work in steps of 15 degrees
 
-    if ( event->orientation() == Qt::Vertical )
+    if ( event->angleDelta().y() != 0 )
     {
-        const QPoint mouseViewPos = m_ui->waveGraphicsView->mapFromGlobal( event->globalPos() );
+        const QPoint mouseViewPos = m_ui->waveGraphicsView->mapFromGlobal( event->globalPosition().toPoint() );
         const QPointF mouseScenePos = m_ui->waveGraphicsView->mapToScene( mouseViewPos );
         const qreal ratio = mouseScenePos.x() / m_graphicsScene->width();
 
@@ -1122,8 +1121,10 @@ void MainWindow::calculateBPM()
 
 void MainWindow::setMaxWindowSize( QWidget* const window )
 {
-    const int desktopWidth = QApplication::desktop()->availableGeometry().width();
-    const int desktopHeight = QApplication::desktop()->availableGeometry().height();
+    QScreen *screen = QGuiApplication::primaryScreen();
+    QRect desktopGeometry = screen->geometry();
+    const int desktopWidth = desktopGeometry.width();
+    const int desktopHeight = desktopGeometry.height();
 
     const int frameWidth = window->frameSize().width();
     const int frameHeight = window->frameSize().height();
@@ -1154,9 +1155,11 @@ void MainWindow::setMaxWindowSize( QWidget* const window )
 
 void MainWindow::centreWindow( QWidget* const window )
 {
+    QScreen *screen = QGuiApplication::primaryScreen();
+    QRect desktopGeometry = screen->geometry();
     window->setGeometry
     (
-        QStyle::alignedRect( Qt::LeftToRight, Qt::AlignCenter, window->size(), QApplication::desktop()->availableGeometry() )
+        QStyle::alignedRect( Qt::LeftToRight, Qt::AlignCenter, window->size(), desktopGeometry )
     );
 }
 

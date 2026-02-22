@@ -15,11 +15,11 @@
 }
 QMAKE_CXXFLAGS += -msse \
     -msse2 \
-    -std=c++11
+    -std=c++17
 nowarning: QMAKE_CXXFLAGS += -Wno-misleading-indentation \
     -Wno-unused-parameter
 nopie: QMAKE_LFLAGS += -no-pie
-QT += opengl
+QT += gui widgets openglwidgets
 TARGET = shuriken
 TEMPLATE = app
 SOURCES += src/JuceLibraryCode/modules/juce_audio_basics/juce_audio_basics.cpp \

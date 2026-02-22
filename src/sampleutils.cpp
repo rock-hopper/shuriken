@@ -65,7 +65,7 @@ QList<SharedSampleBuffer> SampleUtils::splitSampleBuffer( const SharedSampleBuff
 
     QList<SharedSampleBuffer> sampleBufferList;
 
-    qSort( slicePointFrameNums );
+    std::sort( slicePointFrameNums.begin(), slicePointFrameNums.end() );
 
     const int totalNumFrames = sampleBuffer->getNumFrames();
 
