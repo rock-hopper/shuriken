@@ -21,6 +21,7 @@
 */
 
 #include <QString>
+#include <QArrayData>
 
 
 namespace Jack
