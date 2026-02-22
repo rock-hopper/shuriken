@@ -328,16 +328,16 @@ void ExportDialog::setPlatformFileNameValidator()
     if ( m_ui->lineEdit_FileName->validator() != NULL )
     {
         const QValidator* validator = m_ui->lineEdit_FileName->validator();
-        const QRegExpValidator* regExpValidator = static_cast<const QRegExpValidator*>( validator );
+        const QRegularExpressionValidator* regExpValidator = static_cast<const QRegularExpressionValidator*>( validator );
 
-        if ( regExpValidator->regExp().pattern() != pattern )
+        if ( regExpValidator->regularExpression().pattern() != pattern )
         {
-            m_ui->lineEdit_FileName->setValidator( new QRegExpValidator( QRegExp(pattern), this ) );
+            m_ui->lineEdit_FileName->setValidator( new QRegularExpressionValidator( QRegularExpression(pattern), this ) );
         }
     }
     else
     {
-        m_ui->lineEdit_FileName->setValidator( new QRegExpValidator( QRegExp(pattern), this ) );
+        m_ui->lineEdit_FileName->setValidator( new QRegularExpressionValidator( QRegularExpression(pattern), this ) );
     }
 }
 
@@ -640,8 +640,8 @@ void ExportDialog::on_radioButton_Akai_clicked()
 
     m_ui->lineEdit_FileName->clear();
 
-    const QRegExp regexp( AkaiFileHandler::getFileNameRegExpMPC1000() );
-    m_ui->lineEdit_FileName->setValidator( new QRegExpValidator( regexp, this ) );
+    const QRegularExpression regexp( AkaiFileHandler::getFileNameRegExpMPC1000() );
+    m_ui->lineEdit_FileName->setValidator( new QRegularExpressionValidator( regexp, this ) );
 
     const int index = m_ui->comboBox_SampleRate->findData( 44100 );
     m_ui->comboBox_SampleRate->setCurrentIndex( index );
